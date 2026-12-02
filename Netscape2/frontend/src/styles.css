@@ -1,0 +1,417 @@
+:root {
+  font-family: "Segoe UI", sans-serif;
+  color: #17243b;
+  background: #f5f7fb;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-width: 360px;
+  min-height: 100vh;
+  margin: 0;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 3px solid #5273d1;
+  outline-offset: 3px;
+}
+
+.primary-button,
+.secondary-button {
+  min-height: 40px;
+  padding: 9px 15px;
+  border: 1px solid #dfe5ef;
+  border-radius: 7px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.primary-button {
+  border-color: #3269bd;
+  background: #3269bd;
+  color: white;
+}
+
+.secondary-button {
+  background: white;
+  color: #526179;
+}
+
+.add-device-button {
+  margin-left: auto;
+  white-space: nowrap;
+}
+
+.filter-toolbar {
+  display: grid;
+  grid-template-columns: minmax(180px, 1fr) 150px 150px auto;
+  align-items: end;
+  gap: 14px;
+  padding: 18px 26px;
+  border-top: 1px solid #f0f2f6;
+}
+
+label {
+  display: block;
+  margin-bottom: 7px;
+  color: #526179;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+input,
+select {
+  width: 100%;
+  min-height: 40px;
+  padding: 9px 11px;
+  border: 1px solid #dfe5ef;
+  border-radius: 6px;
+  background: white;
+  color: #29364d;
+}
+
+.success-message {
+  margin-bottom: 20px;
+  padding: 14px 18px;
+  border: 1px solid #b9e2d3;
+  border-radius: 8px;
+  background: #edf9f3;
+  color: #20694f;
+  font-size: 14px;
+}
+
+.registration-dialog {
+  width: min(460px, calc(100% - 32px));
+  max-height: calc(100dvh - 32px);
+  padding: 28px;
+  border: 1px solid #e3e8f0;
+  border-radius: 14px;
+  color: #17243b;
+  box-shadow: 0 20px 70px rgb(23 36 59 / 20%);
+}
+
+.registration-dialog::backdrop {
+  background: rgb(23 36 59 / 40%);
+}
+
+.form-description,
+.field-hint {
+  margin-top: 10px;
+  color: #69758a;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.registration-dialog fieldset {
+  margin: 22px 0 0;
+  padding: 0;
+  border: 0;
+}
+
+.registration-dialog label:not(:first-child) {
+  margin-top: 16px;
+}
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 24px;
+}
+
+.form-error {
+  margin-top: 16px;
+  color: #b5475a;
+  font-size: 13px;
+}
+
+.retry-button {
+  margin-top: 12px;
+}
+
+.dashboard {
+  width: min(1440px, 100%);
+  margin: 0 auto;
+  padding: 48px 56px 64px;
+}
+
+.page-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 38px;
+}
+
+.brand-mark {
+  display: grid;
+  width: 52px;
+  height: 52px;
+  place-items: center;
+  border-radius: 15px;
+  background: #e9f0ff;
+  color: #4168c7;
+  font-family: "Segoe UI", sans-serif;
+  font-size: 15px;
+  font-weight: 800;
+}
+
+h1,
+h2,
+p {
+  margin: 0;
+}
+
+h1 {
+  font-family: "Segoe UI", sans-serif;
+  font-size: 25px;
+  font-weight: 800;
+  letter-spacing: -0.7px;
+}
+
+.page-header p {
+  margin-top: 3px;
+  color: #8792a5;
+  font-size: 13px;
+}
+
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+  margin-bottom: 30px;
+}
+
+.summary-card,
+.inventory-panel {
+  border: 1px solid #edf0f5;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 7px 25px rgb(34 51 84 / 4%);
+}
+
+.summary-card {
+  min-height: 130px;
+  padding: 23px 25px;
+}
+
+.card-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: #778398;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.card-indicator,
+.status-dot {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+}
+
+.card-indicator.blue {
+  background: #5273d1;
+}
+
+.card-indicator.green,
+.status.online .status-dot {
+  background: #25a87a;
+}
+
+.card-indicator.red,
+.status.offline .status-dot {
+  background: #dc6477;
+}
+
+.card-value {
+  margin-top: 13px;
+  color: #17243b;
+  font-family: "Segoe UI", sans-serif;
+  font-size: 34px;
+  font-weight: 800;
+  letter-spacing: -1px;
+}
+
+.inventory-panel {
+  overflow: hidden;
+}
+
+.panel-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24px 26px 21px;
+}
+
+.eyebrow {
+  margin-bottom: 7px;
+  color: #9aa4b4;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.1px;
+}
+
+h2 {
+  font-family: "Manrope", sans-serif;
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: -0.35px;
+}
+
+.device-count,
+.type-pill {
+  border-radius: 999px;
+  background: #f1f4f9;
+  color: #69758b;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.device-count {
+  padding: 7px 11px;
+}
+
+.table-scroll {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  white-space: nowrap;
+}
+
+thead {
+  background: #f8f9fc;
+}
+
+th {
+  padding: 13px 20px;
+  color: #8993a5;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.65px;
+  text-transform: uppercase;
+}
+
+td {
+  padding: 15px 20px;
+  border-top: 1px solid #f0f2f6;
+  color: #69758a;
+  font-size: 12px;
+}
+
+.device-id,
+.ip-address {
+  font-family: "Segoe UI", sans-serif;
+  font-size: 11px;
+}
+
+.device-name {
+  color: #29364d;
+  font-weight: 600;
+}
+
+.type-pill {
+  display: inline-block;
+  padding: 5px 9px;
+  text-transform: capitalize;
+}
+
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+.status.online {
+  color: #208b68;
+}
+
+.status.offline {
+  color: #bf5367;
+}
+
+.status .status-dot {
+  width: 7px;
+  height: 7px;
+}
+
+.notice {
+  padding: 34px 26px;
+  border-top: 1px solid #f0f2f6;
+  color: #6f7a8e;
+  font-size: 14px;
+}
+
+.notice.error {
+  color: #b5475a;
+}
+
+@media (max-width: 760px) {
+  .page-header {
+    flex-wrap: wrap;
+  }
+
+  .filter-toolbar {
+    grid-template-columns: 1fr 1fr;
+    padding: 18px;
+  }
+
+  .search-field {
+    grid-column: 1 / -1;
+  }
+
+  .dashboard {
+    padding: 30px 20px 44px;
+  }
+
+  .summary-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .summary-card {
+    min-height: 105px;
+  }
+
+  .panel-heading {
+    padding-right: 18px;
+    padding-left: 18px;
+  }
+
+  th,
+  td {
+    padding-right: 15px;
+    padding-left: 15px;
+  }
+}
