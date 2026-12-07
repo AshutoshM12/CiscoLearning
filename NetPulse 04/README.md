@@ -1,0 +1,42 @@
+# NetPulse Capstone 04
+
+Hands-on 4 adds structured JSON logging and request tracing to the SQLite-backed NetPulse API. Device probes remain simulated; the app does not contact real devices.
+
+## Run
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+uvicorn app.main:app --reload
+```
+
+Open http://127.0.0.1:8000/docs. Run tests with `python -m pytest -q` from the project root. The SQLite database is created as `netpulse.db` on app startup and is ignored by Git. This project also uses `structlog` for one-JSON-object-per-event application logs.
+
+Run the isolated CRUD demonstration with `python -m examples.sqlite_crud_demo`. It creates a temporary database and never deletes or changes the application database.
+
+## Request tracing
+
+Every request gets one `X-Request-ID`, either a validated client value or a generated UUID. The same `request_id` is bound to structured route, service, event, and completion logs and returned in the response header. `request_id` identifies one HTTP request; `device_id` identifies the device across requests.
+
+Example request with a chosen ID:
+
+```bash
+curl -i http://127.0.0.1:8000/health -H 'X-Request-ID: lab-trace-401'
+```
+
+Application JSON records include `event`, `level`, `timestamp`, and `request_id` where a request context exists. INFO records mark successful registration/status/alert events; WARNING marks handled 404/409 domain errors; ERROR records unexpected exceptions with a stack trace and safe exception type. A `request_completed` event records method, route path, HTTP status, and duration in milliseconds. Uvicorn startup/access lines may remain plain text.
+
+The logger masks exact sensitive field names `password`, `token`, `api_key`, `authorization`, and `secret` case-insensitively. Redaction is a last-resort safety net: never log whole request bodies, credentials, personal data, or nested sensitive structures. Device IDs used in logs are restricted to short alphanumeric, underscore, and hyphen values; other values are logged as `invalid`.
+
+## Architecture
+
+NetPulse remains one deployable modular monolith. Routes handle HTTP; the service applies registration, summary, and status-transition rules; `SQLAlchemyDeviceRepository` implements the `DeviceRepository` Protocol; and the event hook creates an alert with a UTC timestamp. The SQLite engine and ORM mappings live in `app/db`, while commits and rollbacks are owned by the session dependency rather than the service or repository. Structured logs annotate this existing flow without changing the public endpoints.
+
+FastAPI generates `/openapi.json` from route declarations and Pydantic models; Swagger UI renders it at `/docs`.
+
+## Python runtime
+
+Uvicorn is the ASGI server and FastAPI is the ASGI application. ASGI supports asynchronous endpoints such as the simulated probe. The probe route offloads its synchronous SQLAlchemy lookup to a worker thread before awaiting the simulation, so it does not block the event loop. The other SQLAlchemy-backed routes are synchronous `def` handlers, which FastAPI runs in its thread pool. This differs from the older synchronous WSGI request interface, which does not provide ASGI's native async request model.
+
+SQLite records persist across application restarts. The local `netpulse.db` file is created in the project root and must not be submitted.
