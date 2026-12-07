@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NetPulse 02 Async Demo Output</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 72px; background: #111713; color: #d9e8dc; font: 16px ui-monospace, SFMono-Regular, Consolas, monospace; }
+    main { width: 1100px; margin: auto; overflow: hidden; border: 1px solid #405448; border-radius: 8px; background: #17211b; }
+    header { padding: 15px 20px; border-bottom: 1px solid #405448; background: #27362d; color: #aabbb0; }
+    pre { padding: 24px 30px; line-height: 1.9; white-space: pre-wrap; }
+    b { color: #8cd68c; }
+  </style>
+</head>
+<body>
+  <main>
+    <header>NetPulse 02 | async probe demo</header>
+    <pre><b>$</b> python -m examples.async_probe_demo
+Sequential results: [{'device_id': 'RTR-101', 'reachable': True, 'simulated': True}, {'device_id': 'SW-102', 'reachable': True, 'simulated': True}, {'device_id': 'SRV-103', 'reachable': True, 'simulated': True}]
+Sequential elapsed: 0.601s
+Concurrent results: [{'device_id': 'RTR-101', 'reachable': True, 'simulated': True}, {'device_id': 'SW-102', 'reachable': True, 'simulated': True}, {'device_id': 'SRV-103', 'reachable': True, 'simulated': True}]
+Concurrent elapsed: 0.200s</pre>
+  </main>
+</body>
+</html>

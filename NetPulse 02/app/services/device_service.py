@@ -1,0 +1,52 @@
+from app.events import create_offline_alert
+from app.models import DeviceCreate, DeviceResponse, DeviceSummary, StatusUpdate
+from app.repositories.contracts import DeviceRepository
+
+
+class DeviceAlreadyExistsError(Exception):
+    pass
+
+
+class DeviceNotFoundError(Exception):
+    pass
+
+
+class DeviceService:
+    def __init__(self, repository: DeviceRepository):
+        self.repository = repository
+
+    def register(self, device: DeviceCreate) -> DeviceResponse:
+        if self.repository.get_device(device.device_id) is not None:
+            raise DeviceAlreadyExistsError(device.device_id)
+        return self.repository.add_device(device)
+
+    def list(self) -> list[DeviceResponse]:
+        return self.repository.list_devices()
+
+    def get_device_summary(self) -> DeviceSummary:
+        devices = self.repository.list_devices()
+        statuses = [device.status for device in devices]
+        status_counts = {
+            "online": statuses.count("online"),
+            "offline": statuses.count("offline"),
+        }
+        device_types = {device.device_type for device in devices}
+        return DeviceSummary(
+            total_devices=len(devices),
+            online_count=status_counts["online"],
+            offline_count=status_counts["offline"],
+            device_types=sorted(device_types),
+        )
+
+    def get(self, device_id: str) -> DeviceResponse:
+        device = self.repository.get_device(device_id)
+        if device is None:
+            raise DeviceNotFoundError(device_id)
+        return device
+
+    def update_status(self, device_id: str, update: StatusUpdate) -> DeviceResponse:
+        previous = self.get(device_id)
+        updated = self.repository.update_status(device_id, update.status)
+        if previous.status == "online" and updated.status == "offline":
+            create_offline_alert(self.repository, device_id)
+        return updated
