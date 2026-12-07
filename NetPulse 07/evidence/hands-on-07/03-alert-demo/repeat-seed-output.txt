@@ -1,0 +1,2 @@
+Inserted 0 demo alerts; 2 already existed.
+Database backup: /home/ashutom3615/Desktop/NetPulse1/NetPulse 07/evidence/hands-on-07/03-alert-demo/netpulse-before-demo.db

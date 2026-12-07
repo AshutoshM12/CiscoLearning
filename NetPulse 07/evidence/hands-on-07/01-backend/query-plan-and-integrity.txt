@@ -1,0 +1,6 @@
+integrity_check: ok
+\ndevice type/status GROUP BY: [(6, 0, 0, 'SCAN devices'), (8, 0, 0, 'USE TEMP B-TREE FOR GROUP BY')]
+\nalert counts LEFT OUTER JOIN: [(9, 0, 0, 'SCAN d USING INDEX sqlite_autoindex_devices_1'), (20, 0, 0, 'SEARCH a USING AUTOMATIC COVERING INDEX (device_id=?) LEFT-JOIN'), (59, 0, 0, 'USE TEMP B-TREE FOR ORDER BY')]
+\nrepeated alerts INNER JOIN/HAVING: [(7, 0, 0, 'SCAN a'), (9, 0, 0, 'SEARCH d USING COVERING INDEX sqlite_autoindex_devices_1 (device_id=?)'), (13, 0, 0, 'USE TEMP B-TREE FOR GROUP BY')]
+\nlatest alert window subquery: [(2, 0, 0, 'CO-ROUTINE latest'), (5, 2, 0, 'CO-ROUTINE (subquery-3)'), (8, 5, 0, 'SCAN alerts'), (20, 5, 0, 'USE TEMP B-TREE FOR ORDER BY'), (40, 2, 0, 'SCAN (subquery-3)'), (90, 0, 0, 'SCAN latest')]
+\nrows: (19, 3)
