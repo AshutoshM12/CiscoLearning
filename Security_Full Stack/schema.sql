@@ -1,0 +1,10 @@
+CREATE DATABASE IF NOT EXISTS employee_management
+    CHARACTER SET utf8mb4 COLLATE utf8mb4_bin;
+
+USE employee_management;
+
+CREATE TABLE IF NOT EXISTS users (
+    id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+    username VARCHAR(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_bin NOT NULL UNIQUE,
+    password_hash VARCHAR(512) NOT NULL
+);

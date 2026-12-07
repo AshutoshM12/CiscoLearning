@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>People | Employee directory</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script defer src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+  <script defer src="{{ url_for('static', filename='app.js') }}"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="People home"><span class="brand-mark">p<span>.</span></span><span>people<span class="brand-period">.</span></span></a>
+    <div class="topbar-right"><span class="topbar-label">EMPLOYEE DIRECTORY</span><button class="text-button hidden" id="sign-out" type="button"><i data-lucide="log-out"></i> Sign out</button></div>
+  </header>
+
+  <main>
+    <section id="auth-view" class="auth-layout">
+      <div class="auth-intro">
+        <div class="eyebrow"><span class="eyebrow-dot"></span> YOUR PEOPLE, ALL IN ONE PLACE</div>
+        <h1>A little more<br><em>connected.</em></h1>
+        <p>A thoughtful space for the people who make work happen.</p>
+        <div class="intro-rule"></div>
+        <div class="intro-footer"><span>PEOPLE OPERATIONS</span><span>01 / DIRECTORY</span></div>
+      </div>
+      <div class="auth-panel">
+        <div class="auth-inner">
+          <div class="auth-icon"><i data-lucide="users-round"></i></div>
+          <div class="eyebrow muted">WELCOME TO PEOPLE</div>
+          <h2 id="auth-heading">Good to see you.</h2>
+          <p class="subcopy" id="auth-copy">Sign in to your account to access your directory.</p>
+          <div class="tabs" role="tablist" aria-label="Account access">
+            <button type="button" class="tab active" role="tab" aria-selected="true" id="login-tab">Sign in</button>
+            <button type="button" class="tab" role="tab" aria-selected="false" id="register-tab">Create account</button>
+          </div>
+          <form id="auth-form">
+            <label for="username">Username</label>
+            <input id="username" name="username" type="text" placeholder="Enter your username" autocomplete="username" maxlength="255" required>
+            <label for="password">Password</label>
+            <input id="password" name="password" type="password" placeholder="Enter your password" autocomplete="current-password" maxlength="255" required>
+            <p class="form-message" id="auth-message" role="status" aria-live="polite"></p>
+            <button class="primary-button" id="auth-submit" type="submit">Sign in <i data-lucide="arrow-right"></i></button>
+          </form>
+          <p class="secure-note"><i data-lucide="lock-keyhole"></i> Account access required.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="directory-view" class="directory hidden">
+      <div class="directory-heading">
+        <div><div class="eyebrow"><span class="eyebrow-dot"></span> YOUR WORKSPACE</div><h1>People directory<span>.</span></h1><p>All the people who make your team, your team.</p></div>
+        <button class="primary-button add-button" id="open-add" type="button"><i data-lucide="plus"></i> Add employee</button>
+      </div>
+      <div id="storage-notice" class="storage-notice hidden" role="status"><i data-lucide="info"></i><span></span></div>
+      <div class="directory-content">
+        <div class="section-heading"><div><div class="eyebrow muted">THE DIRECTORY</div><h2>Everyone <span id="employee-count">0</span></h2></div><label class="search"><i data-lucide="search"></i><span class="sr-only">Search employees</span><input id="search" type="search" placeholder="Search people or teams"></label></div>
+        <div class="table-wrap"><table><thead><tr><th>NAME</th><th>EMAIL ADDRESS</th><th>DEPARTMENT</th></tr></thead><tbody id="employee-list"></tbody></table><div class="empty-state hidden" id="empty-state"><div class="empty-icon"><i data-lucide="users-round"></i></div><h3 id="empty-title">No people here yet</h3><p id="empty-copy">Add your first employee to start building your directory.</p></div></div>
+      </div>
+      <footer class="directory-footer"><span>PEOPLE DIRECTORY</span><span>MADE FOR THE WAY YOU WORK</span></footer>
+    </section>
+  </main>
+
+  <dialog id="employee-dialog">
+    <form id="employee-form">
+      <div class="dialog-heading"><div><div class="eyebrow muted">GROW YOUR DIRECTORY</div><h2>Add a person<span>.</span></h2></div><button class="icon-button" id="close-add" type="button" aria-label="Close" title="Close"><i data-lucide="x"></i></button></div>
+      <p class="subcopy">Add their details to the employee directory.</p>
+      <label for="employee-name">Full name</label><input id="employee-name" name="name" placeholder="e.g. Alex Morgan" maxlength="255" required>
+      <label for="employee-email">Email address</label><input id="employee-email" name="email" type="email" placeholder="e.g. alex@company.com" maxlength="255" required>
+      <label for="employee-department">Department</label><input id="employee-department" name="department" placeholder="e.g. Design" maxlength="255" required>
+      <p class="form-message" id="employee-message" role="status" aria-live="polite"></p>
+      <div class="dialog-actions"><button class="secondary-button" id="cancel-add" type="button">Cancel</button><button class="primary-button" type="submit">Add employee <i data-lucide="arrow-right"></i></button></div>
+    </form>
+  </dialog>
+</body>
+</html>
