@@ -1,0 +1,25 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}NetPulse{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'devices/site.css' %}">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="{% url 'dashboard' %}"><span class="brand-mark">NP</span><span>NetPulse</span></a>
+    <nav aria-label="Primary navigation">
+      <a href="{% url 'dashboard' %}" class="{% if request.resolver_match.url_name == 'dashboard' %}active{% endif %}">Overview</a>
+      <a href="{% url 'device_list' %}" class="{% if request.resolver_match.url_name == 'device_list' %}active{% endif %}">Inventory</a>
+      <a href="{% url 'admin:index' %}">Admin</a>
+    </nav>
+    <span class="workspace-label">NETWORK OPERATIONS</span>
+  </header>
+  <main class="page-shell">
+    {% block content %}{% endblock %}
+  </main>
+  <footer class="site-footer"><span>NETPULSE / DJANGO</span><span>Device records stored in the local Django database.</span></footer>
+</body>
+</html>

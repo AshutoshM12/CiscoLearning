@@ -1,0 +1,26 @@
+{% extends 'devices/base.html' %}
+{% block title %}Overview | NetPulse{% endblock %}
+{% block content %}
+<section class="page-heading">
+  <div><p class="eyebrow">OPERATIONS OVERVIEW</p><h1>Network inventory</h1><p class="lede">A live view of registered infrastructure and service status.</p></div>
+  <a class="button primary" href="{{ add_device_url }}">＋ <span>Add device</span></a>
+</section>
+
+<section class="metrics" aria-label="Device totals">
+  <article class="metric metric-total"><div class="metric-caption"><span>Total devices</span><span class="metric-index">01</span></div><strong>{{ total_count }}</strong><small>Across the network</small></article>
+  <article class="metric metric-online"><div class="metric-caption"><span>Online</span><span class="metric-index">02</span></div><strong>{{ online_count }}</strong><small>Available devices</small></article>
+  <article class="metric metric-offline"><div class="metric-caption"><span>Offline</span><span class="metric-index">03</span></div><strong>{{ offline_count }}</strong><small>Requiring attention</small></article>
+  <article class="metric metric-locations"><div class="metric-caption"><span>Locations</span><span class="metric-index">04</span></div><strong>{{ location_count }}</strong><small>Sites represented</small></article>
+</section>
+
+<section class="content-section" aria-labelledby="recent-title">
+  <div class="section-heading"><div><p class="eyebrow">REGISTERED ASSETS</p><h2 id="recent-title">Recently added devices</h2></div><a class="text-link" href="{% url 'device_list' %}">View inventory <span aria-hidden="true">→</span></a></div>
+  {% if recent_devices %}
+  <div class="table-scroll"><table><thead><tr><th>Device</th><th>Type</th><th>Address</th><th>Location</th><th>Status</th></tr></thead>
+    <tbody>{% for device in recent_devices %}<tr><td><strong>{{ device.device_name }}</strong><small class="device-id">{{ device.device_id }}</small></td><td>{{ device.get_device_type_display }}</td><td class="ip-cell">{{ device.ip_address }}</td><td>{{ device.location }}</td><td><span class="status status-{{ device.status|lower }}">{{ device.get_status_display }}</span></td></tr>{% endfor %}</tbody>
+  </table></div>
+  {% else %}
+  <div class="empty-state"><span class="empty-mark">0</span><strong>No devices registered</strong><p>Add a device through Django Admin to begin monitoring this inventory.</p><a class="button primary" href="{{ add_device_url }}">＋ <span>Add first device</span></a></div>
+  {% endif %}
+</section>
+{% endblock %}

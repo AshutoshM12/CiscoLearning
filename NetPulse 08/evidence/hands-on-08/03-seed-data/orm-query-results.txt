@@ -1,0 +1,7 @@
+7 objects imported automatically (use -v 2 for details).
+
+all: 15
+online: 11
+routers: 5
+Chennai: 3
+name contains server: 5
