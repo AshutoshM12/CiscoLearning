@@ -1,0 +1,5 @@
+$ python -m examples.sqlite_crud_demo
+CREATE: registered DEMO-001
+READ: Demo Server
+UPDATE: changed DEMO-001 to offline
+DELETE: removed DEMO-001 with Session.delete()
